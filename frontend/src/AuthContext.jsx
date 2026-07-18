@@ -3,6 +3,57 @@ import api from './api';
 
 const AuthContext = createContext(null);
 
+function isTokenExpired(token) {
+  if (!token) return true;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return Date.now() >= payload.exp * 1000;
+  } catch {
+    return true;
+  }
+}
+
+function isAfter5AM() {
+  const now = new Date();
+  const hours = now.getHours();
+  return hours >= 5;
+}
+
+function needsDailyLogin() {
+  const loginTime = localStorage.getItem('login_time');
+  if (!loginTime) return true;
+
+  const loginDate = new Date(parseInt(loginTime));
+  const now = new Date();
+
+  const loginDayStart = new Date(loginDate);
+  loginDayStart.setHours(5, 0, 0, 0);
+
+  const today5AM = new Date(now);
+  today5AM.setHours(5, 0, 0, 0);
+
+  const tomorrow5AM = new Date(today5AM);
+  tomorrow5AM.setDate(tomorrow5AM.getDate() + 1);
+
+  if (now >= tomorrow5AM) {
+    return true;
+  }
+
+  if (now >= today5AM && loginDate < loginDayStart) {
+    return true;
+  }
+
+  return false;
+}
+
+function logoutAll() {
+  localStorage.removeItem('access_token');
+  localStorage.removeItem('refresh_token');
+  localStorage.removeItem('user');
+  localStorage.removeItem('login_time');
+  window.location.href = '/login';
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [restaurant, setRestaurant] = useState(null);
@@ -16,6 +67,19 @@ export function AuthProvider({ children }) {
   const [paymentInfo, setPaymentInfo] = useState('');
 
   useEffect(() => {
+    const accessToken = localStorage.getItem('access_token');
+    const refreshToken = localStorage.getItem('refresh_token');
+
+    if (!accessToken || !refreshToken) {
+      setLoading(false);
+      return;
+    }
+
+    if (isTokenExpired(accessToken) || needsDailyLogin()) {
+      logoutAll();
+      return;
+    }
+
     const stored = localStorage.getItem('user');
     if (stored) {
       const userData = JSON.parse(stored);
@@ -73,6 +137,7 @@ export function AuthProvider({ children }) {
     localStorage.setItem('access_token', res.data.access);
     localStorage.setItem('refresh_token', res.data.refresh);
     localStorage.setItem('user', JSON.stringify(res.data.user));
+    localStorage.setItem('login_time', Date.now());
     setUser(res.data.user);
     setSubStatus(res.data.user.subscription_status || null);
     setSubExpires(res.data.user.subscription_expires || null);
@@ -92,6 +157,7 @@ export function AuthProvider({ children }) {
     localStorage.setItem('access_token', res.data.access);
     localStorage.setItem('refresh_token', res.data.refresh);
     localStorage.setItem('user', JSON.stringify(res.data.user));
+    localStorage.setItem('login_time', Date.now());
     setUser(res.data.user);
     setSubStatus(res.data.user.subscription_status || null);
     setSubExpires(res.data.user.subscription_expires || null);

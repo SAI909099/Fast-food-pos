@@ -1,118 +1,178 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
+import { theme } from './ui/theme';
+import api from '../api';
 import {
   LayoutDashboard, Package, Sofa, ClipboardList,
   Tv, Calculator, BarChart3, Settings, LogOut,
-  UtensilsCrossed, ChevronRight
+  UtensilsCrossed, ChevronRight, ChevronDown, XCircle, ChefHat, PackageCheck, Archive as ArchiveIcon,
+  Warehouse, Carrot, BookOpen, ShoppingCart, ArrowRightLeft, Trash2, Settings2, Monitor, FileText,
+  Printer
 } from 'lucide-react';
 
-const navItems = [
+const topNav = [
   { path: '/', label: 'Bosh sahifa', icon: LayoutDashboard },
   { path: '/mahsulotlar', label: 'Mahsulotlar', icon: Package },
   { path: '/stollar', label: 'Stollar', icon: Sofa },
   { path: '/buyurtma', label: 'Buyurtmalar', icon: ClipboardList },
   { path: '/oshxona', label: 'Oshxona TV', icon: Tv },
+  { path: '/oshxona-yonalish', label: 'Oshxona yo\'nish', icon: ChefHat },
+  { path: '/topshirish', label: 'Topshirish', icon: PackageCheck },
+  { path: '/arxiv', label: 'Arxiv', icon: ArchiveIcon },
+];
+
+const inventoryItems = [
+  { path: '/ingredientlar', label: 'Ingredientlar', icon: Carrot },
+  { path: '/retseptlar', label: 'Retseptlar', icon: BookOpen },
+  { path: '/xaridlar', label: 'Xaridlar', icon: ShoppingCart },
+  { path: '/stock-harakatlar', label: 'Stock harakatlari', icon: ArrowRightLeft },
+  { path: '/chiqimlar', label: 'Chiqimlar', icon: Trash2 },
+  { path: '/stock-tahrirlash', label: 'Stock tahrirlash', icon: Settings2 },
+  { path: '/inventar-hisobotlar', label: 'Inventar hisobotlari', icon: BarChart3 },
+];
+
+const bottomNav = [
+  { path: '/mijoz-displey', label: 'Mijoz displey', icon: Monitor },
+  { path: '/chek-sozlamalar', label: 'Chek sozlamalari', icon: FileText },
+  { path: '/printer-sozlamalari', label: 'Printer sozlamalari', icon: Printer },
   { path: '/buxgalteriya', label: 'Buxgalteriya', icon: Calculator },
   { path: '/hisobotlar', label: 'Hisobotlar', icon: BarChart3 },
+  { path: '/bekor-qilish', label: 'Bekor qilish', icon: XCircle },
   { path: '/sozlamalar', label: 'Sozlamalar', icon: Settings },
 ];
 
-export default function Sidebar() {
+function NavItem({ item }) {
+  return (
+    <NavLink
+      to={item.path}
+      end={item.path === '/'}
+      className="group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 relative"
+      style={({ isActive }) => ({
+        color: isActive ? '#FFF' : theme.text.secondary,
+        background: isActive ? 'linear-gradient(135deg, #FF5C35, #FF4517)' : 'transparent',
+        boxShadow: isActive ? '0 4px 15px rgba(255,92,53,0.3)' : 'none',
+      })}
+    >
+      {({ isActive }) => (
+        <>
+          {isActive && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-white" />}
+          <div className="w-9 h-9 rounded-lg flex items-center justify-center transition-all" style={{ background: isActive ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.05)' }}>
+            <item.icon size={18} />
+          </div>
+          <span className="flex-1">{item.label}</span>
+          {isActive && <ChevronRight size={16} style={{ opacity: 0.6 }} />}
+        </>
+      )}
+    </NavLink>
+  );
+}
+
+function SubNavItem({ item }) {
+  return (
+    <NavLink
+      to={item.path}
+      className="group flex items-center gap-2.5 pl-12 pr-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 relative"
+      style={({ isActive }) => ({
+        color: isActive ? '#FFF' : theme.text.muted,
+        background: isActive ? 'linear-gradient(135deg, #FF5C35, #FF4517)' : 'transparent',
+        boxShadow: isActive ? '0 4px 15px rgba(255,92,53,0.3)' : 'none',
+      })}
+    >
+      {({ isActive }) => (
+        <>
+          {isActive && <div className="absolute left-9 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-white" />}
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center transition-all" style={{ background: isActive ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.03)' }}>
+            <item.icon size={14} />
+          </div>
+          <span className="flex-1">{item.label}</span>
+        </>
+      )}
+    </NavLink>
+  );
+}
+
+export default function Sidebar({ collapsed }) {
   const { user, restaurant, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [inventoryOpen, setInventoryOpen] = useState(() => inventoryItems.some(i => location.pathname.startsWith(i.path)));
+  const [receiptLogo, setReceiptLogo] = useState(null);
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
+  useEffect(() => {
+    api.get('/receipt-settings/').then(r => {
+      if (r.data?.logo) setReceiptLogo(r.data.logo);
+    }).catch(() => {});
+  }, [location.pathname]);
 
-  const roleLabels = {
-    superadmin: 'Super Admin',
-    owner: 'Ega',
-    admin: 'Admin',
-    kassir: 'Kassir',
-    oshxona: 'Oshxona xodimi',
-    buxgalter: 'Buxgalter',
-  };
+  const handleLogout = () => { logout(); navigate('/login'); };
+  const logoSrc = receiptLogo || restaurant?.logo;
+
+  const roleLabels = { superadmin: 'Super Admin', owner: 'Ega', admin: 'Admin', kassir: 'Kassir', oshxona: 'Oshxona', buxgalter: 'Buxgalter' };
+  const isInventoryActive = inventoryItems.some(i => location.pathname.startsWith(i.path));
+
+  if (collapsed) return null;
 
   return (
-    <aside className="w-72 h-screen flex flex-col border-r border-white/5" style={{ background: '#0F172A' }}>
+    <aside className="h-screen flex flex-col transition-all duration-300" style={{ width: '280px', background: theme.bg.sidebar, borderRight: `1px solid ${theme.border.default}` }}>
       {/* Logo */}
-      <div className="px-5 py-6 border-b border-white/5">
-        <div className="flex items-center gap-3.5">
-          {restaurant?.logo ? (
-            <img src={restaurant.logo} alt={restaurant.name} className="w-12 h-12 rounded-2xl object-cover shadow-lg" />
+      <div className="px-5 py-5" style={{ borderBottom: `1px solid ${theme.border.default}` }}>
+        <div className="flex items-center justify-end gap-3.5">
+          <div className="text-right">
+            <h1 className="text-lg font-extrabold text-white truncate max-w-[170px]">{restaurant?.name || 'SWIFT POS'}</h1>
+            <p className="text-xs font-medium" style={{ color: theme.text.muted }}>POS TIZIMI</p>
+          </div>
+          {logoSrc ? (
+            <img src={logoSrc} alt="" className="w-12 h-12 rounded-xl object-cover" />
           ) : (
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg shadow-rose-500/20"
-              style={{ background: 'linear-gradient(135deg, #E11D48, #F59E0B)' }}>
-              <UtensilsCrossed className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #FF5C35, #F59E0B)' }}>
+              <UtensilsCrossed size={24} color="#FFF" />
             </div>
           )}
-          <div>
-            <h1 className="text-lg font-extrabold text-white tracking-tight truncate max-w-[180px]">
-              {restaurant?.name || 'FAST FOOD'}
-            </h1>
-            <p className="text-xs text-slate-500 font-medium tracking-wide">POS TIZIMI</p>
-          </div>
         </div>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-        {navItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            end={item.path === '/'}
-            className={({ isActive }) =>
-              `group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 relative ${
-                isActive
-                  ? 'text-white'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
-              }`
-            }
-            style={({ isActive }) =>
-              isActive
-                ? { background: 'linear-gradient(135deg, #E11D48, #BE123C)', boxShadow: '0 4px 15px rgba(225, 29, 72, 0.3)' }
-                : {}
-            }
-          >
-            {({ isActive }) => (
-              <>
-                {isActive && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-white" />
-                )}
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
-                  isActive ? 'bg-white/20' : 'bg-white/5 group-hover:bg-white/10'
-                }`}>
-                  <item.icon className="w-4 h-4" />
-                </div>
-                <span className="flex-1">{item.label}</span>
-                {isActive && <ChevronRight className="w-4 h-4 opacity-60" />}
-              </>
-            )}
-          </NavLink>
-        ))}
+        {topNav.map(item => <NavItem key={item.path} item={item} />)}
+
+        {/* Inventory Sub-Category */}
+        <div>
+          <button onClick={() => setInventoryOpen(!inventoryOpen)}
+            className="w-full group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 relative"
+            style={{ color: isInventoryActive && !inventoryOpen ? '#FFF' : theme.text.secondary, background: isInventoryActive && !inventoryOpen ? 'linear-gradient(135deg, #FF5C35, #FF4517)' : 'transparent' }}>
+            {isInventoryActive && !inventoryOpen && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-white" />}
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center transition-all" style={{ background: isInventoryActive && !inventoryOpen ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.05)' }}>
+              <Warehouse size={18} />
+            </div>
+            <span className="flex-1 text-left">Inventar</span>
+            <ChevronDown size={16} className="transition-transform duration-200" style={{ transform: inventoryOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
+          </button>
+          {inventoryOpen && (
+            <div className="mt-1 space-y-0.5 animate-fade-in">
+              {inventoryItems.map(item => <SubNavItem key={item.path} item={item} />)}
+            </div>
+          )}
+        </div>
+
+        {bottomNav.map(item => <NavItem key={item.path} item={item} />)}
       </nav>
 
-      {/* User Info */}
-      <div className="px-4 py-4 border-t border-white/5">
+      {/* User */}
+      <div className="px-4 py-4" style={{ borderTop: `1px solid ${theme.border.default}` }}>
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-white"
-            style={{ background: 'linear-gradient(135deg, #E11D48, #F59E0B)' }}>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-white" style={{ background: 'linear-gradient(135deg, #FF5C35, #F59E0B)' }}>
             {user?.first_name?.[0]}{user?.last_name?.[0]}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-white truncate">{user?.first_name} {user?.last_name}</p>
-            <p className="text-xs text-slate-500">{roleLabels[user?.role] || user?.role}</p>
+            <p className="text-xs" style={{ color: theme.text.muted }}>{roleLabels[user?.role] || user?.role}</p>
           </div>
         </div>
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-all"
-        >
-          <LogOut className="w-4 h-4" />
-          <span>Chiqish</span>
+        <button onClick={handleLogout} className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all" style={{ color: theme.text.muted }}
+          onMouseEnter={e => { e.currentTarget.style.color = theme.accent.danger; e.currentTarget.style.background = 'rgba(239,68,68,0.1)'; }}
+          onMouseLeave={e => { e.currentTarget.style.color = theme.text.muted; e.currentTarget.style.background = 'transparent'; }}>
+          <LogOut size={18} /><span>Chiqish</span>
         </button>
       </div>
     </aside>

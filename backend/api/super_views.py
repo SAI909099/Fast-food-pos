@@ -17,7 +17,7 @@ def super_dashboard(request):
     active_restaurants = Restaurant.objects.filter(is_active=True).count()
     inactive_restaurants = total_restaurants - active_restaurants
 
-    total_users = User.objects.filter(role__ne='superadmin').count() if hasattr(User.objects, 'filter') else User.objects.exclude(role='superadmin').count()
+    total_users = User.objects.exclude(role='superadmin').count()
     active_users = User.objects.exclude(role='superadmin').filter(is_active=True).count()
 
     total_orders = Order.objects.count()
@@ -38,12 +38,23 @@ def super_dashboard(request):
     for o in recent_orders:
         recent_data.append({
             'id': o.id,
+            'restaurant_id': o.restaurant.id,
             'restaurant_name': o.restaurant.name,
             'table_number': o.table.number if o.table else None,
             'total': str(o.total),
             'status': o.status,
             'status_display': o.get_status_display(),
             'created_at': o.created_at.strftime('%d.%m.%Y %H:%M'),
+        })
+
+    restaurants_data = []
+    for r in Restaurant.objects.order_by('id'):
+        restaurants_data.append({
+            'id': r.id,
+            'name': r.name,
+            'is_active': r.is_active,
+            'phone': r.phone,
+            'created_at': r.created_at.strftime('%d.%m.%Y'),
         })
 
     return Response({
@@ -58,6 +69,7 @@ def super_dashboard(request):
         'month_revenue': str(month_revenue),
         'week_revenue': str(week_revenue),
         'recent_orders': recent_data,
+        'restaurants': restaurants_data,
     })
 
 

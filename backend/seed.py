@@ -9,11 +9,11 @@ from core.models import Restaurant, User, Category, Product, Table
 
 # Create demo restaurants
 restaurant, _ = Restaurant.objects.get_or_create(
-    name='FAST FOOD',
+    name='SWIFT POS',
     defaults={
         'phone': '+998 90 123 45 67',
         'address': "Toshkent, Amiraliyev ko'chasi 15",
-        'receipt_header': 'FAST FOOD',
+        'receipt_header': 'SWIFT POS',
         'receipt_footer': 'Tashrifingiz uchun rahmat!',
     }
 )

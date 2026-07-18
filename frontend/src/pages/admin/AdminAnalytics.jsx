@@ -22,7 +22,7 @@ export default function AdminAnalytics() {
     </div>
   );
 
-  if (!data) return <div className="text-slate-400 text-center py-10">Xatolik yuz berdi</div>;
+  if (!data) return <div className="text-[#94A3B8] text-center py-10">Xatolik yuz berdi</div>;
 
   const chartData = data.daily_revenue?.map(d => ({
     ...d,
@@ -39,7 +39,7 @@ export default function AdminAnalytics() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-white">Analitika</h1>
-          <p className="text-slate-400 text-sm mt-1">Platforma bo'yicha batafsil hisobot</p>
+          <p className="text-[#94A3B8] text-sm mt-1">Platforma bo'yicha batafsil hisobot</p>
         </div>
         <div className="flex gap-2">
           {[
@@ -49,8 +49,8 @@ export default function AdminAnalytics() {
           ].map(p => (
             <button key={p.value} onClick={() => setPeriod(p.value)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${period === p.value
-                ? 'text-white' : 'text-slate-400 hover:text-white bg-white/5 hover:bg-white/10'}`}
-              style={period === p.value ? { background: 'linear-gradient(135deg, #F59E0B, #E11D48)' } : {}}>
+                ? 'text-white' : 'text-[#94A3B8] hover:text-white bg-white/5 hover:bg-white/10'}`}
+              style={period === p.value ? { background: 'linear-gradient(135deg, #F59E0B, #FF5C35)' } : {}}>
               {p.label}
             </button>
           ))}
@@ -58,7 +58,7 @@ export default function AdminAnalytics() {
       </div>
 
       {/* Revenue Chart */}
-      <div className="rounded-2xl p-5 border border-white/5" style={{ background: '#1E293B' }}>
+      <div className="rounded-2xl p-5 border border-white/5" style={{ background: '#222B3A' }}>
         <h3 className="text-lg font-semibold text-white mb-4">Daromad dinamikasi</h3>
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
@@ -67,7 +67,7 @@ export default function AdminAnalytics() {
               <XAxis dataKey="date" stroke="#94a3b8" fontSize={12} />
               <YAxis stroke="#94a3b8" fontSize={12} />
               <Tooltip
-                contentStyle={{ background: '#1E293B', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
+                contentStyle={{ background: '#222B3A', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
                 labelStyle={{ color: '#fff' }}
                 formatter={(value) => [`${Number(value).toLocaleString('uz-UZ')} so'm`, 'Daromad']}
               />
@@ -79,19 +79,19 @@ export default function AdminAnalytics() {
 
       <div className="grid grid-cols-2 gap-4">
         {/* Restaurant Stats */}
-        <div className="rounded-2xl p-5 border border-white/5" style={{ background: '#1E293B' }}>
+        <div className="rounded-2xl p-5 border border-white/5" style={{ background: '#222B3A' }}>
           <h3 className="text-lg font-semibold text-white mb-4">Restoranlar bo'yicha</h3>
           <div className="space-y-3">
             {data.restaurant_stats?.map((r) => (
               <div key={r.id} className="flex items-center justify-between p-3 rounded-xl bg-white/5">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold text-white"
-                    style={{ background: 'linear-gradient(135deg, #F59E0B, #E11D48)' }}>
+                    style={{ background: 'linear-gradient(135deg, #F59E0B, #FF5C35)' }}>
                     {r.name[0]}
                   </div>
                   <div>
                     <p className="text-sm font-medium text-white">{r.name}</p>
-                    <p className="text-xs text-slate-500">{r.orders_count} buyurtma &middot; {r.users_count} xodim</p>
+                    <p className="text-xs text-[#64748B]">{r.orders_count} buyurtma &middot; {r.users_count} xodim</p>
                   </div>
                 </div>
                 <span className="text-sm font-semibold text-amber-400">{Number(r.revenue).toLocaleString('uz-UZ')} so'm</span>
@@ -101,11 +101,11 @@ export default function AdminAnalytics() {
         </div>
 
         {/* Top Products */}
-        <div className="rounded-2xl p-5 border border-white/5" style={{ background: '#1E293B' }}>
+        <div className="rounded-2xl p-5 border border-white/5" style={{ background: '#222B3A' }}>
           <h3 className="text-lg font-semibold text-white mb-4">Eng ko'p sotilganlar</h3>
           <div className="space-y-3">
             {topProductsData.length === 0 && (
-              <p className="text-sm text-slate-400 text-center py-4">Ma'lumotlar yo'q</p>
+              <p className="text-sm text-[#94A3B8] text-center py-4">Ma'lumotlar yo'q</p>
             )}
             {topProductsData.map((p, i) => (
               <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-white/5">
@@ -115,7 +115,7 @@ export default function AdminAnalytics() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-white">{p.name}</p>
-                    <p className="text-xs text-slate-500">{p.total_sold} dona sotilgan</p>
+                    <p className="text-xs text-[#64748B]">{p.total_sold} dona sotilgan</p>
                   </div>
                 </div>
                 <span className="text-sm font-medium text-white">{Number(p.total_revenue).toLocaleString('uz-UZ')} so'm</span>

@@ -28,12 +28,12 @@ export default function AdminSidebar() {
       <div className="px-5 py-6 border-b border-white/5">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-500/20"
-            style={{ background: 'linear-gradient(135deg, #F59E0B, #E11D48)' }}>
+            style={{ background: 'linear-gradient(135deg, #F59E0B, #FF5C35)' }}>
             <Shield className="w-6 h-6 text-white" />
           </div>
           <div>
             <h1 className="text-lg font-extrabold text-white tracking-tight">Super Admin</h1>
-            <p className="text-xs text-slate-500 font-medium tracking-wide">BOSHQARUV PANELI</p>
+            <p className="text-xs text-[#64748B] font-medium tracking-wide">BOSHQARUV PANELI</p>
           </div>
         </div>
       </div>
@@ -49,12 +49,12 @@ export default function AdminSidebar() {
               `group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 relative ${
                 isActive
                   ? 'text-white'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
               }`
             }
             style={({ isActive }) =>
               isActive
-                ? { background: 'linear-gradient(135deg, #F59E0B, #E11D48)', boxShadow: '0 4px 15px rgba(245, 158, 11, 0.3)' }
+                ? { background: 'linear-gradient(135deg, #F59E0B, #FF5C35)', boxShadow: '0 4px 15px rgba(245, 158, 11, 0.3)' }
                 : {}
             }
           >
@@ -80,7 +80,7 @@ export default function AdminSidebar() {
       <div className="px-4 py-4 border-t border-white/5">
         <div className="flex items-center gap-3 mb-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-white"
-            style={{ background: 'linear-gradient(135deg, #F59E0B, #E11D48)' }}>
+            style={{ background: 'linear-gradient(135deg, #F59E0B, #FF5C35)' }}>
             SA
           </div>
           <div className="flex-1 min-w-0">
@@ -90,7 +90,7 @@ export default function AdminSidebar() {
         </div>
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-all"
+          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-red-400 hover:bg-red-500/10 transition-all"
         >
           <LogOut className="w-4 h-4" />
           <span>Chiqish</span>

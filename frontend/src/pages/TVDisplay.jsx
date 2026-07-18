@@ -39,7 +39,7 @@ function OrderCard({ order, status }) {
     <div
       className="rounded-2xl p-5 border-2"
       style={{
-        background: 'linear-gradient(135deg, #1E293B, #0F172A)',
+        background: 'linear-gradient(135deg, #222B3A, #0F172A)',
         borderColor: cfg.border,
       }}
     >
@@ -50,12 +50,12 @@ function OrderCard({ order, status }) {
             <h3 className="text-2xl font-extrabold text-white">#{order.id}</h3>
           </div>
           {order.table_number && (
-            <p className="text-base text-slate-400 mt-1">Stol {order.table_number}</p>
+            <p className="text-base text-[#94A3B8] mt-1">Stol {order.table_number}</p>
           )}
         </div>
         <div className="text-right">
           <p className="text-lg font-bold" style={{ color: cfg.color }}>{formatTime(order.created_at)}</p>
-          <p className="text-sm text-slate-500">{elapsedTime(order.created_at)}</p>
+          <p className="text-sm text-[#64748B]">{elapsedTime(order.created_at)}</p>
         </div>
       </div>
       <div className="space-y-2">
@@ -131,7 +131,7 @@ export default function TVDisplay() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen" style={{ background: '#0F172A' }}>
-        <div className="w-12 h-12 border-4 border-rose-500 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-[#FF5C35] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -149,19 +149,19 @@ export default function TVDisplay() {
         <div className="flex items-center gap-4">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg"
-            style={{ background: 'linear-gradient(135deg, #E11D48, #F59E0B)' }}
+            style={{ background: 'linear-gradient(135deg, #FF5C35, #F59E0B)' }}
           >
             <span className="text-2xl">🍔</span>
           </div>
           <div>
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">FAST FOOD</h1>
-            <p className="text-base text-slate-400">Buyurtma holati monitori</p>
+            <h1 className="text-3xl font-extrabold text-white tracking-tight">SWIFT POS</h1>
+            <p className="text-base text-[#94A3B8]">Buyurtma holati monitori</p>
           </div>
         </div>
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></div>
-            <span className="text-base text-slate-400">Jonli</span>
+            <span className="text-base text-[#94A3B8]">Jonli</span>
           </div>
           <span className="text-2xl font-bold text-white">
             {clock.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })}
