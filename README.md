@@ -30,7 +30,7 @@ pip install -r requirements.txt
 python manage.py migrate
 python seed.py
 python manage.py runserver
-```
+``` 
 
 ### Frontend
 
