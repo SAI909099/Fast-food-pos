@@ -482,7 +482,7 @@ def super_subscriptions(request):
                     from django.utils.dateparse import parse_datetime
                     restaurant.subscription_expires = parse_datetime(expires)
                 else:
-                    date_obj = dt.strptime(expires, '%d.%m.%Y')
+                    date_obj = dt.strptime(expires, '%d.%m.%Y'); date_obj = date_obj.replace(hour=23, minute=59, second=59)
                     restaurant.subscription_expires = date_obj.replace(tzinfo=timezone.get_current_timezone())
             except (ValueError, TypeError):
                 pass

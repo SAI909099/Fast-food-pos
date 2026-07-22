@@ -34,11 +34,17 @@ const inventoryItems = [
 
 const bottomNav = [
   { path: '/mijoz-displey', label: 'Mijoz displey', icon: Monitor },
-  { path: '/chek-sozlamalar', label: 'Chek sozlamalari', icon: FileText },
-  { path: '/printer-sozlamalari', label: 'Printer sozlamalari', icon: Printer },
+  { path: '/bekor-qilish', label: 'Bekor qilish', icon: XCircle },
+];
+
+const accountingItems = [
   { path: '/buxgalteriya', label: 'Buxgalteriya', icon: Calculator },
   { path: '/hisobotlar', label: 'Hisobotlar', icon: BarChart3 },
-  { path: '/bekor-qilish', label: 'Bekor qilish', icon: XCircle },
+];
+
+const settingsItems = [
+  { path: '/chek-sozlamalar', label: 'Chek sozlamalari', icon: FileText },
+  { path: '/printer-sozlamalari', label: 'Printer sozlamalari', icon: Printer },
   { path: '/sozlamalar', label: 'Sozlamalar', icon: Settings },
 ];
 
@@ -97,6 +103,8 @@ export default function Sidebar({ collapsed }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [inventoryOpen, setInventoryOpen] = useState(() => inventoryItems.some(i => location.pathname.startsWith(i.path)));
+  const [settingsOpen, setSettingsOpen] = useState(() => settingsItems.some(i => location.pathname.startsWith(i.path)));
+  const [accountingOpen, setAccountingOpen] = useState(() => accountingItems.some(i => location.pathname.startsWith(i.path)));
   const [receiptLogo, setReceiptLogo] = useState(null);
 
   useEffect(() => {
@@ -110,6 +118,8 @@ export default function Sidebar({ collapsed }) {
 
   const roleLabels = { superadmin: 'Super Admin', owner: 'Ega', admin: 'Admin', kassir: 'Kassir', oshxona: 'Oshxona', buxgalter: 'Buxgalter' };
   const isInventoryActive = inventoryItems.some(i => location.pathname.startsWith(i.path));
+  const isSettingsActive = settingsItems.some(i => location.pathname.startsWith(i.path));
+  const isAccountingActive = accountingItems.some(i => location.pathname.startsWith(i.path));
 
   if (collapsed) return null;
 
@@ -136,6 +146,27 @@ export default function Sidebar({ collapsed }) {
       <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {topNav.map(item => <NavItem key={item.path} item={item} />)}
 
+        {bottomNav.map(item => <NavItem key={item.path} item={item} />)}
+
+        {/* Accounting Sub-Category */}
+        <div>
+          <button onClick={() => setAccountingOpen(!accountingOpen)}
+            className="w-full group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 relative"
+            style={{ color: isAccountingActive && !accountingOpen ? '#FFF' : theme.text.secondary, background: isAccountingActive && !accountingOpen ? 'linear-gradient(135deg, #FF5C35, #FF4517)' : 'transparent' }}>
+            {isAccountingActive && !accountingOpen && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-white" />}
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center transition-all" style={{ background: isAccountingActive && !accountingOpen ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.05)' }}>
+              <Calculator size={18} />
+            </div>
+            <span className="flex-1 text-left">Buxgalteriya</span>
+            <ChevronDown size={16} className="transition-transform duration-200" style={{ transform: accountingOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
+          </button>
+          {accountingOpen && (
+            <div className="mt-1 space-y-0.5 animate-fade-in">
+              {accountingItems.map(item => <SubNavItem key={item.path} item={item} />)}
+            </div>
+          )}
+        </div>
+
         {/* Inventory Sub-Category */}
         <div>
           <button onClick={() => setInventoryOpen(!inventoryOpen)}
@@ -155,7 +186,24 @@ export default function Sidebar({ collapsed }) {
           )}
         </div>
 
-        {bottomNav.map(item => <NavItem key={item.path} item={item} />)}
+        {/* Settings Sub-Category */}
+        <div>
+          <button onClick={() => setSettingsOpen(!settingsOpen)}
+            className="w-full group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 relative"
+            style={{ color: isSettingsActive && !settingsOpen ? '#FFF' : theme.text.secondary, background: isSettingsActive && !settingsOpen ? 'linear-gradient(135deg, #FF5C35, #FF4517)' : 'transparent' }}>
+            {isSettingsActive && !settingsOpen && <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-white" />}
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center transition-all" style={{ background: isSettingsActive && !settingsOpen ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.05)' }}>
+              <Settings size={18} />
+            </div>
+            <span className="flex-1 text-left">Sozlamalar</span>
+            <ChevronDown size={16} className="transition-transform duration-200" style={{ transform: settingsOpen ? 'rotate(180deg)' : 'rotate(0)' }} />
+          </button>
+          {settingsOpen && (
+            <div className="mt-1 space-y-0.5 animate-fade-in">
+              {settingsItems.map(item => <SubNavItem key={item.path} item={item} />)}
+            </div>
+          )}
+        </div>
       </nav>
 
       {/* User */}
@@ -178,3 +226,4 @@ export default function Sidebar({ collapsed }) {
     </aside>
   );
 }
+

@@ -102,14 +102,17 @@ def subscription_check_view(request):
         })
 
     restaurant = user.restaurant
+    expires_str = restaurant.subscription_expires.strftime('%d.%m.%Y') if restaurant.subscription_expires else ' Belgilanmagan'
+    grace_days = max(0, 7 - max(0, (timezone.now() - restaurant.subscription_expires).days)) if restaurant.subscription_expires else 0
+    
     return Response({
         'subscription_status': restaurant.subscription_status,
-        'subscription_expires': restaurant.subscription_expires.strftime('%d.%m.%Y') if restaurant.subscription_expires else None,
-        'subscription_days_left': restaurant.days_until_blocked,
-        'grace_message': restaurant.grace_message,
-        'readonly_message': restaurant.readonly_message,
-        'blocked_message': restaurant.blocked_message,
-        'payment_info': restaurant.payment_info,
+        'subscription_expires': expires_str,
+        'subscription_days_left': grace_days,
+        'grace_message': f"Obuna muddati tugash arafasida - {expires_str} ga qadar. Iltimos, obunani yangilang." if restaurant.subscription_expires and restaurant.subscription_expires > timezone.now() else restaurant.grace_message,
+        'readonly_message': f"Obuna muddati tugagan - {expires_str} chi kuni sizning obunangiz tugadi va {grace_days} kundan keyin ishlata olmaysiz.",
+        'blocked_message': f"Tizim bloklangan - {expires_str} chi kuni sizning obunangiz tugadi.",
+        'payment_info': restaurant.payment_info or '',
     })
 
 
@@ -1459,3 +1462,4 @@ def test_print(request):
         return Response({'error': f'Connection error: {str(e)}'}, status=500)
     except Exception as e:
         return Response({'error': str(e)}, status=500)
+

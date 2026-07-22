@@ -30,6 +30,9 @@ export default function Products() {
   const [imagePreview, setImagePreview] = useState(null);
   const [loading, setLoading] = useState(true);
   const fileInputRef = useRef(null);
+  const [showNewCategory, setShowNewCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [addingCategory, setAddingCategory] = useState(false);
 
   const load = () => {
     const params = {};
@@ -91,6 +94,23 @@ export default function Products() {
   const handleDelete = (id) => {
     if (confirm('Mahsulotni o\'chirishni xohlaysizmi?')) {
       api.delete(`/products/${id}/`).then(() => load());
+    }
+  };
+
+  const handleAddCategory = async () => {
+    if (!newCategoryName.trim()) return;
+    setAddingCategory(true);
+    try {
+      const res = await api.post('/categories/', { name: newCategoryName.trim() });
+      const newCat = res.data;
+      setCategories([...categories, newCat]);
+      setForm({ ...form, category: newCat.id });
+      setShowNewCategory(false);
+      setNewCategoryName('');
+    } catch (err) {
+      alert('Kategoriya qo\'shishda xatolik!');
+    } finally {
+      setAddingCategory(false);
     }
   };
 
@@ -237,13 +257,55 @@ export default function Products() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-2">Kategoriya</label>
-                <DarkSelect
-                  value={form.category}
-                  onChange={e => setForm({...form, category: e.target.value})}
-                  placeholder="Tanlang"
-                  options={categories.map(c => ({ value: c.id, label: c.name }))}
-                  required
-                />
+                {!showNewCategory ? (
+                  <div className="flex gap-2">
+                    <div className="flex-1">
+                      <DarkSelect
+                        value={form.category}
+                        onChange={e => setForm({...form, category: e.target.value})}
+                        placeholder="Tanlang"
+                        options={categories.map(c => ({ value: c.id, label: c.name }))}
+                        required
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowNewCategory(true)}
+                      className="px-4 py-3 rounded-xl bg-[#FF5C35]/20 text-[#FF5C35] hover:bg-[#FF5C35]/30 transition-all font-medium border border-[#FF5C35]/30"
+                      title="Yangi kategoriya qo'shish"
+                    >
+                      <Plus className="w-5 h-5" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex gap-2 animate-fade-in">
+                    <input
+                      type="text"
+                      value={newCategoryName}
+                      onChange={e => setNewCategoryName(e.target.value)}
+                      placeholder="Yangi kategoriya nomi"
+                      className="flex-1 px-4 py-3 rounded-xl bg-slate-700/50 border border-slate-600 text-white focus:outline-none focus:border-[#FF5C35] transition-all"
+                      autoFocus
+                      onKeyDown={e => e.key === 'Enter' && handleAddCategory()}
+                    />
+                    <button
+                      type="button"
+                      onClick={handleAddCategory}
+                      disabled={addingCategory || !newCategoryName.trim()}
+                      className="px-5 py-3 rounded-xl text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                      style={{ background: 'linear-gradient(135deg, #FF5C35, #BE123C)' }}
+                    >
+                      {addingCategory ? '...' : "Qo'shish"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setShowNewCategory(false); setNewCategoryName(''); }}
+                      className="px-4 py-3 rounded-xl bg-slate-700/50 text-slate-300 hover:bg-slate-600/50 transition-all border border-slate-600"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-2">Narxi (so'm)</label>
@@ -264,3 +326,4 @@ export default function Products() {
     </div>
   );
 }
+
