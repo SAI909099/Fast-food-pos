@@ -1,13 +1,16 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 *.pyo
 *.pyd
 .Python
+*.so
 *.egg-info/
 dist/
 build/
 *.egg
+venv/
 
 # Django
 *.sqlite3
@@ -16,6 +19,7 @@ media/
 staticfiles/
 local_settings.py
 .env
+*.log
 
 # Node
 node_modules/
@@ -27,8 +31,13 @@ frontend/dist-ssr/
 .vscode/
 .idea/
 *.sw?
+*.swp
+*.swo
+*~
 *.suo
 .DS_Store
+Thumbs.db
 
-# Logs
-*.log
+# Misc
+*.bak
+*.tmp

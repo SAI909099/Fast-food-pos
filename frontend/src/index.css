@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary: #FF5C35;
+  --primary-light: #FF744D;
+  --primary-dark: #FF4517;
+  --secondary: #F59E0B;
+  --secondary-light: #FCD34D;
+  --secondary-dark: #D97706;
+  --tertiary: #0B1120;
+  --neutral: #FFFFFF;
+  --bg-dark: #161B26;
+  --bg-card: #222B3A;
+  --bg-card-hover: #2A3448;
+  --bg-sidebar: #1B2432;
+  --bg-input: #1A2234;
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(255,255,255,0.15);
+  --success: #22C55E;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+input, select, textarea {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Dark theme select styling */
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #222B3A;
+  color: #E2E8F0;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+select option:hover {
+  background-color: rgba(255, 92, 53, 0.15);
+  color: #FFFFFF;
+}
+
+select option:checked {
+  background-color: #FF5C35;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+select option:disabled {
+  color: #475569;
+  opacity: 0.5;
+}
+
+/* Firefox select option styling */
+@-moz-document url-prefix() {
+  select option {
+    background-color: #222B3A !important;
+    color: #E2E8F0 !important;
+    padding: 8px !important;
+  }
+  
+  select option:hover {
+    background-color: rgba(255, 92, 53, 0.15) !important;
+    color: #FFFFFF !important;
+  }
+  
+  select option:checked {
+    background-color: #FF5C35 !important;
+    color: #FFFFFF !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 92, 53, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(255, 92, 53, 0.6); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.glow-pulse {
+  animation: pulse-glow 2s infinite;
+}
